@@ -1,0 +1,17 @@
+build/
+build-*/
+*.o
+*.a
+*.so
+*.dylib
+*.exe
+*.gcno
+*.gcda
+compile_commands.json
+.DS_Store
+*.swp
+*~
+.vscode/
+.idea/
+tags
+cscope.out

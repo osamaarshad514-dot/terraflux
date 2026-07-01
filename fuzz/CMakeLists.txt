@@ -1,0 +1,20 @@
+cmake_minimum_required(VERSION 3.16)
+
+set(FUZZ_FLAGS "")
+if(DEFINED ENV{LIB_FUZZING_ENGINE})
+    set(FUZZ_FLAGS $ENV{LIB_FUZZING_ENGINE})
+elseif(TERRAFLUX_ENABLE_SANITIZERS)
+    set(FUZZ_FLAGS "-fsanitize=fuzzer")
+endif()
+
+function(add_tf_fuzzer name)
+    add_executable(${name} ${name}.c)
+    target_link_libraries(${name} PRIVATE terraflux ${FUZZ_FLAGS})
+    target_include_directories(${name} PRIVATE ${CMAKE_SOURCE_DIR}/src)
+endfunction()
+
+add_tf_fuzzer(tf_session_fuzzer)
+add_tf_fuzzer(tf_stream_fuzzer)
+add_tf_fuzzer(tf_serialize_fuzzer)
+add_tf_fuzzer(tf_recover_fuzzer)
+add_tf_fuzzer(tf_legacy_fuzzer)
